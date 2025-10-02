@@ -1,0 +1,113 @@
+{% extends 'base.html' %} {% block head %}
+<style>
+  form {
+    border-radius: 5px;
+    background-color: #f2f2f2;
+    padding: 20px;
+  }
+
+  label {
+    display: block;
+  }
+
+  input[type="text"],
+  select {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0;
+    display: inline-block;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+  }
+
+  input[type="submit"] {
+    width: 100%;
+    background-color: #4caf50;
+    color: white;
+    padding: 14px;
+    margin: 8px 0;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+
+  input[type="submit"]:hover {
+    background-color: #45a049;
+  }
+</style>
+<style>
+  table {
+    font-family: Arial, Helvetica, sans-serif;
+    border-collapse: collapse;
+    width: 100%;
+  }
+
+  td,
+  th {
+    border: 1px solid #ddd;
+    padding: 8px;
+  }
+
+  tr:nth-child(even) {
+    background-color: #f2f2f2;
+  }
+
+  tr:hover {
+    background-color: #ddd;
+  }
+
+  th {
+    padding-top: 12px;
+    padding-bottom: 12px;
+    text-align: left;
+    background-color: #04aa6d;
+    color: white;
+  }
+</style>
+{% endblock head %} {% block body %}
+<form method="POST">
+  {% csrf_token %}
+  <label for="fname">Name</label>
+  <input type="text" id="fname" name="name" placeholder="Name.." />
+
+  <label for="lname">Department</label>
+  <select name="dept">
+    {% for i in depts %}
+    <option value="{{i.department_name}}">{{i.department_name}}</option>
+    {% endfor %}
+  </select>
+
+  <label for="lname">Designation</label>
+  <select name="designation">
+    <option value="Staff">Staff</option>
+    <option value="CEO">CEO</option>
+    <option value="Manager">Manager</option>
+    <option value="Supervisor">Supervisor</option>
+  </select>
+
+  <label for="lname">Salary</label>
+  <input type="text" id="lname" name="salary" placeholder="Salary.." />
+
+  <input type="submit" value="Submit" />
+</form>
+
+<h1>Employee Table</h1>
+
+<table>
+  <tr>
+    <th>Name</th>
+    <th>Department</th>
+    <th>Designation</th>
+    <th>Salary</th>
+  </tr>
+  {% for i in employees %}
+  <tr>
+    <td>{{i.employee_name}}</td>
+    <td>{{i.department}}</td>
+    <td>{{i.designation}}</td>
+    <td>{{i.salary}}</td>
+  </tr>
+  {% endfor %}
+</table>
+{% endblock body %}
